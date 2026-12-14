@@ -1,6 +1,8 @@
 services:
   nodo-db:
-    image: postgres:14
+    build:
+      context: .
+      dockerfile: docker/postgres/Dockerfile
     container_name: gym-nodo-db
     restart: unless-stopped
     environment:
@@ -43,7 +45,9 @@ services:
         ipv4_address: 172.28.0.20
 
   nodo-cliente:
-    image: nginx:1.25-alpine
+    build:
+      context: .
+      dockerfile: docker/nginx-client/Dockerfile
     container_name: gym-nodo-cliente
     restart: unless-stopped
     ports:

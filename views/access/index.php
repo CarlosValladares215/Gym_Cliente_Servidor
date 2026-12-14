@@ -47,8 +47,16 @@ require_once __DIR__ . '/../layouts/header.php';
                         <td><?php echo htmlspecialchars((string) $log['id'], ENT_QUOTES, 'UTF-8'); ?></td>
                         <td>
                             <?php echo htmlspecialchars((string) $log['member_name'], ENT_QUOTES, 'UTF-8'); ?>
+                            <?php
+                            $memberStatusLabels = [
+                                'active' => 'Activo',
+                                'inactive' => 'Inactivo',
+                                'suspended' => 'Suspendido',
+                            ];
+                            $memberStatusText = $memberStatusLabels[$log['member_status']] ?? $log['member_status'];
+                            ?>
                             <span class="badge <?php echo htmlspecialchars($memberBadgeClass, ENT_QUOTES, 'UTF-8'); ?>">
-                                <?php echo htmlspecialchars((string) $log['member_status'], ENT_QUOTES, 'UTF-8'); ?>
+                                <?php echo htmlspecialchars((string) $memberStatusText, ENT_QUOTES, 'UTF-8'); ?>
                             </span>
                         </td>
                         <td><?php echo htmlspecialchars((string) $log['access_zone'], ENT_QUOTES, 'UTF-8'); ?></td>

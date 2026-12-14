@@ -50,27 +50,13 @@ $weekSchedule = [
 
 <section aria-labelledby="weekly-schedule-heading">
     <h3 id="weekly-schedule-heading">Planificación Semanal de Comidas</h3>
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Día</th>
-                    <th>Menú Planificado</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($weekSchedule as $dayName => $menuContent) : ?>
-                    <tr>
-                        <td>
-                            <strong><?php echo htmlspecialchars((string) $dayName, ENT_QUOTES, 'UTF-8'); ?></strong>
-                        </td>
-                        <td>
-                            <?php echo nl2br(htmlspecialchars($menuContent, ENT_QUOTES, 'UTF-8')); ?>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
+    <div class="diet-grid">
+        <?php foreach ($weekSchedule as $dayName => $menuContent) : ?>
+            <article class="diet-card">
+                <h4><?php echo htmlspecialchars((string) $dayName, ENT_QUOTES, 'UTF-8'); ?></h4>
+                <p><?php echo nl2br(htmlspecialchars($menuContent, ENT_QUOTES, 'UTF-8')); ?></p>
+            </article>
+        <?php endforeach; ?>
     </div>
 </section>
 
