@@ -34,13 +34,13 @@ require_once __DIR__ . '/../layouts/header.php';
         <?php else: ?>
             <?php foreach ($payments as $payment): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($payment['id']); ?></td>
-                    <td><?php echo htmlspecialchars($payment['member_name']); ?></td>
-                    <td><?php echo htmlspecialchars($payment['member_email']); ?></td>
-                    <td><?php echo htmlspecialchars($payment['membership_type_name']); ?></td>
-                    <td>$<?php echo number_format($payment['amount'], 2); ?></td>
-                    <td><?php echo htmlspecialchars($payment['payment_date']); ?></td>
-                    <td><?php echo htmlspecialchars($payment['payment_method']); ?></td>
+                    <td><?php echo htmlspecialchars((string) $payment['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $payment['member_name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $payment['member_email'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $payment['membership_type_name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td>$<?php echo htmlspecialchars(number_format((float) $payment['amount'], 2), ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $payment['payment_date'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $payment['payment_method'], ENT_QUOTES, 'UTF-8'); ?></td>
                 </tr>
             <?php endforeach; ?>
         <?php endif; ?>

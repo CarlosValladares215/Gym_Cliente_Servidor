@@ -14,37 +14,37 @@ require_once __DIR__ . '/../layouts/header.php';
 <form method="POST" action="/index.php?controller=member&action=store" class="form">
     <div class="form-group">
         <label for="name">Nombre *</label>
-        <input type="text" id="name" name="name" required 
-               value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>"
-               class="<?php echo isset($errors['name']) ? 'error' : ''; ?>">
+        <input type="text" id="name" name="name" required
+               value="<?php echo htmlspecialchars((string) ($_POST['name'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>"
+               class="<?php if (isset($errors['name'])) { echo 'error'; } ?>">
         <?php if (isset($errors['name'])): ?>
-            <span class="error-message"><?php echo htmlspecialchars($errors['name']); ?></span>
+            <span class="error-message"><?php echo htmlspecialchars((string) $errors['name'], ENT_QUOTES, 'UTF-8'); ?></span>
         <?php endif; ?>
     </div>
     
     <div class="form-group">
         <label for="email">Email *</label>
-        <input type="email" id="email" name="email" required 
-               value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>"
-               class="<?php echo isset($errors['email']) ? 'error' : ''; ?>">
+        <input type="email" id="email" name="email" required
+               value="<?php echo htmlspecialchars((string) ($_POST['email'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>"
+               class="<?php if (isset($errors['email'])) { echo 'error'; } ?>">
         <?php if (isset($errors['email'])): ?>
-            <span class="error-message"><?php echo htmlspecialchars($errors['email']); ?></span>
+            <span class="error-message"><?php echo htmlspecialchars((string) $errors['email'], ENT_QUOTES, 'UTF-8'); ?></span>
         <?php endif; ?>
     </div>
     
     <div class="form-group">
         <label for="phone">Teléfono</label>
-        <input type="tel" id="phone" name="phone" 
-               value="<?php echo htmlspecialchars($_POST['phone'] ?? ''); ?>">
+        <input type="tel" id="phone" name="phone"
+               value="<?php echo htmlspecialchars((string) ($_POST['phone'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>">
     </div>
     
     <div class="form-group">
         <label for="registration_date">Fecha de Inscripción *</label>
-        <input type="date" id="registration_date" name="registration_date" required 
-               value="<?php echo htmlspecialchars($_POST['registration_date'] ?? date('Y-m-d')); ?>"
-               class="<?php echo isset($errors['registration_date']) ? 'error' : ''; ?>">
+        <input type="date" id="registration_date" name="registration_date" required
+               value="<?php echo htmlspecialchars((string) ($_POST['registration_date'] ?? date('Y-m-d')), ENT_QUOTES, 'UTF-8'); ?>"
+               class="<?php if (isset($errors['registration_date'])) { echo 'error'; } ?>">
         <?php if (isset($errors['registration_date'])): ?>
-            <span class="error-message"><?php echo htmlspecialchars($errors['registration_date']); ?></span>
+            <span class="error-message"><?php echo htmlspecialchars((string) $errors['registration_date'], ENT_QUOTES, 'UTF-8'); ?></span>
         <?php endif; ?>
     </div>
     

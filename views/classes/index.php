@@ -34,16 +34,16 @@ require_once __DIR__ . '/../layouts/header.php';
         <?php else: ?>
             <?php foreach ($classes as $class): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($class['id']); ?></td>
-                    <td><?php echo htmlspecialchars($class['name']); ?></td>
-                    <td><?php echo htmlspecialchars($class['instructor']); ?></td>
-                    <td><?php echo htmlspecialchars(date('H:i', strtotime($class['schedule_time']))); ?></td>
-                    <td><?php echo htmlspecialchars($class['schedule_days']); ?></td>
-                    <td><?php echo htmlspecialchars($class['capacity']); ?></td>
+                    <td><?php echo htmlspecialchars((string) $class['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $class['name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $class['instructor'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars(date('H:i', strtotime((string) $class['schedule_time'])), ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $class['schedule_days'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $class['capacity'], ENT_QUOTES, 'UTF-8'); ?></td>
                     <td class="actions-cell">
-                        <a href="/index.php?controller=class&action=edit&id=<?php echo $class['id']; ?>" class="btn btn-sm btn-secondary">Editar</a>
-                        <a href="/index.php?controller=class&action=delete&id=<?php echo $class['id']; ?>" 
-                           class="btn btn-sm btn-danger" 
+                        <a href="/index.php?controller=class&action=edit&id=<?php echo htmlspecialchars((string) $class['id'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-sm btn-secondary">Editar</a>
+                        <a href="/index.php?controller=class&action=delete&id=<?php echo htmlspecialchars((string) $class['id'], ENT_QUOTES, 'UTF-8'); ?>"
+                           class="btn btn-sm btn-danger"
                            onclick="return confirm('¿Está seguro de eliminar esta clase?')">Eliminar</a>
                     </td>
                 </tr>

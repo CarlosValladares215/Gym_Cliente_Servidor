@@ -37,21 +37,21 @@ require_once __DIR__ . '/../layouts/header.php';
         <?php else: ?>
             <?php foreach ($members as $member): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($member['id']); ?></td>
-                    <td><?php echo htmlspecialchars($member['name']); ?></td>
-                    <td><?php echo htmlspecialchars($member['email']); ?></td>
-                    <td><?php echo htmlspecialchars($member['phone'] ?? '-'); ?></td>
-                    <td><?php echo htmlspecialchars($member['registration_date']); ?></td>
+                    <td><?php echo htmlspecialchars((string) $member['id'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $member['name'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $member['email'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) ($member['phone'] ?? '-'), ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?php echo htmlspecialchars((string) $member['registration_date'], ENT_QUOTES, 'UTF-8'); ?></td>
                     <td>
-                        <span class="badge badge-<?php echo $member['status'] === 'active' ? 'success' : 'warning'; ?>">
-                            <?php echo htmlspecialchars($member['status']); ?>
+                        <span class="badge badge-<?php if ($member['status'] === 'active') { echo 'success'; } else { echo 'warning'; } ?>">
+                            <?php echo htmlspecialchars((string) $member['status'], ENT_QUOTES, 'UTF-8'); ?>
                         </span>
                     </td>
                     <td class="actions-cell">
                         <!-- CLIENTE: Enlaces que envían peticiones al SERVIDOR -->
-                        <a href="/index.php?controller=member&action=edit&id=<?php echo $member['id']; ?>" class="btn btn-sm btn-secondary">Editar</a>
-                        <a href="/index.php?controller=member&action=delete&id=<?php echo $member['id']; ?>" 
-                           class="btn btn-sm btn-danger" 
+                        <a href="/index.php?controller=member&action=edit&id=<?php echo htmlspecialchars((string) $member['id'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-sm btn-secondary">Editar</a>
+                        <a href="/index.php?controller=member&action=delete&id=<?php echo htmlspecialchars((string) $member['id'], ENT_QUOTES, 'UTF-8'); ?>"
+                           class="btn btn-sm btn-danger"
                            onclick="return confirm('¿Está seguro de eliminar este miembro?')">Eliminar</a>
                     </td>
                 </tr>
